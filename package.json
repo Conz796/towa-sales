@@ -1,0 +1,11 @@
+{
+  "name": "towa-sales",
+  "version": "1.0.0",
+  "description": "Towa Sales fashion store backend",
+  "dependencies": {
+    "stripe": "^14.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

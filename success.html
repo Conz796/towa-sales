@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Order Confirmed — Towa Sales</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--ink:#1a1612;--cream:#f7f3ee;--stone:#e8e1d9;--ember:#c4581a;--green:#2d6a4f;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center;}
+.icon{font-size:4rem;margin-bottom:24px;animation:pop .5s ease;}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
+h1{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;margin-bottom:12px;}
+p{color:#6b6059;font-size:.95rem;max-width:400px;line-height:1.7;margin-bottom:8px;}
+.order-id{font-family:monospace;font-size:.8rem;color:var(--ember);margin:16px 0;padding:8px 16px;background:white;border-radius:2px;display:inline-block;}
+.btn{display:inline-block;margin-top:28px;padding:13px 32px;background:var(--ink);color:var(--cream);text-decoration:none;border-radius:2px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;}
+.btn:hover{background:var(--ember);}
+</style>
+</head>
+<body>
+<div class="icon">✅</div>
+<h1>Order Confirmed!</h1>
+<p>Thank you for shopping with Towa Sales. Your payment was received and your order is being processed.</p>
+<p>You'll receive a confirmation email shortly with your order details and tracking info.</p>
+<div class="order-id" id="order-ref">Loading order reference…</div>
+<a href="index.html" class="btn">Continue Shopping</a>
+
+<script>
+// Clear cart after successful payment
+localStorage.removeItem('towa_cart');
+
+// Show Stripe session ID as order reference
+const params = new URLSearchParams(window.location.search);
+const sessionId = params.get('session_id');
+if (sessionId) {
+  document.getElementById('order-ref').textContent = 'Order ref: ' + sessionId.slice(-12).toUpperCase();
+} else {
+  document.getElementById('order-ref').textContent = 'Order confirmed';
+}
+</script>
+</body>
+</html>
